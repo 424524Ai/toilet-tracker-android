@@ -12,7 +12,7 @@ class ToiletMemStore {
 
     fun create(toilet: ToiletModel){
         toilet.id = lastId.incrementAndGet()
-        toilets.add(toilet)
+        toilets.add(toilet.copy())
     }
 
     fun findOne(id: Long): ToiletModel? {
