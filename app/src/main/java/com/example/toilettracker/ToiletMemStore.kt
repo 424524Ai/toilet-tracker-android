@@ -27,6 +27,7 @@ class ToiletMemStore {
             foundToilet.description = toilet.description
             foundToilet.latitude = toilet.latitude
             foundToilet.longitude = toilet.longitude
+            foundToilet.openingHours = toilet.openingHours
             true
         } else {
             false

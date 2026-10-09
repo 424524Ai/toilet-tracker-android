@@ -39,9 +39,11 @@ fun addToilet() {
     val name = readlnOrNull()?.trim().orEmpty()
     print("Enter Description: ")
     val description = readlnOrNull()?.trim().orEmpty()
+    print("Enter Opening Hours: ")
+    val openingHours = readlnOrNull()?.trim().orEmpty()
 
     if (name.isNotEmpty()) {
-        val toilet = ToiletModel(name = name, description = description)
+        val toilet = ToiletModel(name = name, description = description, openingHours = openingHours)
         toiletMemStore.create(toilet)
         println("Toilet added successfully with ID: ${toilet.id}")
     } else {
@@ -55,7 +57,7 @@ fun listToilets() {
     if (toilets.isEmpty()) {
         println("No toilets stored yet.")
     } else {
-        toilets.forEach { println("ID: ${it.id} | Name: ${it.name} | Description: ${it.description}") }
+        toilets.forEach { println("ID: ${it.id} | Name: ${it.name} | Description: ${it.description} | Opening hours: ${it.openingHours}" ) }
     }
 }
 
@@ -72,9 +74,11 @@ fun updateToilet() {
         val name = readlnOrNull()?.trim().orEmpty()
         print("Enter New Description: ")
         val description = readlnOrNull()?.trim().orEmpty()
+        print("Enter New Opening Hours: ")
+        val openingHours = readlnOrNull()?.trim().orEmpty()
 
         if (name.isNotEmpty()) {
-            val updated = toiletMemStore.update(ToiletModel(id = id, name = name, description = description))
+            val updated = toiletMemStore.update(ToiletModel(id = id, name = name, description = description, openingHours = openingHours))
             if (updated) println("Toilet updated successfully.")
         } else {
             println("Name cannot be empty. Update cancelled.")
@@ -112,7 +116,7 @@ fun searchToilet() {
     if (id != null) {
         val toilet = toiletMemStore.findOne(id)
         if (toilet != null) {
-            println("Found: ID: ${toilet.id} | Name: ${toilet.name} | Description: ${toilet.description}")
+            println("Found: ID: ${toilet.id} | Name: ${toilet.name} | Description: ${toilet.description} | Opening hours: ${toilet.openingHours}")
         } else {
             println("No toilet found with ID $id.")
         }
