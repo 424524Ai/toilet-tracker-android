@@ -25,8 +25,16 @@ Additional features are planned for later development, including:
 ## Development Plan
 The application will be developed in a number of sprints.
 
-### Sprint 1 - Data Foundation
-Create the initial data model and in-memory storage for toilet records.
+### Sprint 1 - Data Foundation （completed）
+Created the ToiletModel data class.
+
+Implemented in-memory storage and basic CRUD operations.
+
+Added opening hours to toilet records.
+
+Created a console application to test CRUD functionality.
+
+Tested the basic data operations.
 
 ### Sprint 2 - Toilet Management
 Create the main application screens and implement CRUD functionality.
