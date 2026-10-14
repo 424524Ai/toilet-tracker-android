@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">ToiletTracker</string>
+    <string name="main_title">Toilet Tracker</string>
+    <string name="view_toilets">View Toilets</string>
+    <string name="add_toilet">Add Toilet</string>
+    <string name="toilets_title">Toilets</string>
+    <string name="back_to_menu">Back to Menu</string>
+    <string name="delete_toilet">Delete</string>
+    <string name="edit_toilet">Edit</string>
 </resources>
