@@ -3,7 +3,6 @@ package com.example.toilettracker
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
-import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 class AddEditActivity : AppCompatActivity() {
@@ -18,75 +17,33 @@ class AddEditActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        createUserInterface()
+        // Load UI from XML
+        setContentView(R.layout.activity_add_edit)
 
+        // Connect EditTexts to XML views
+        nameInput = findViewById(R.id.nameInput)
+        descriptionInput = findViewById(R.id.descriptionInput)
+        latitudeInput = findViewById(R.id.latitudeInput)
+        longitudeInput = findViewById(R.id.longitudeInput)
+        openingHoursInput = findViewById(R.id.openingHoursInput)
+
+        // Connect buttons to XML views
+        val saveButton = findViewById<Button>(R.id.saveButton)
+        val cancelButton = findViewById<Button>(R.id.cancelButton)
+
+        saveButton.setOnClickListener {
+            saveToilet()
+        }
+
+        cancelButton.setOnClickListener {
+            finish()
+        }
+
+        // Check whether we are editing an existing toilet
         editingId = intent.getLongExtra("id", -1L)
-
-        if (editingId != -1L) {
+        if (editingId != -1L){
             loadExistingToilet(editingId!!)
         }
-    }
-
-    private fun createUserInterface() {
-
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(32, 320, 32, 32)
-        }
-
-        nameInput = EditText(this).apply {
-            hint = "Name"
-        }
-
-        descriptionInput = EditText(this).apply {
-            hint = "Description"
-        }
-
-        latitudeInput = EditText(this).apply {
-            hint = "Latitude"
-            inputType =
-                android.text.InputType.TYPE_CLASS_NUMBER or
-                        android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL or
-                        android.text.InputType.TYPE_NUMBER_FLAG_SIGNED
-        }
-
-        longitudeInput = EditText(this).apply {
-            hint = "Longitude"
-            inputType =
-                android.text.InputType.TYPE_CLASS_NUMBER or
-                        android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL or
-                        android.text.InputType.TYPE_NUMBER_FLAG_SIGNED
-        }
-
-        openingHoursInput = EditText(this).apply {
-            hint = "Opening Hours (e.g. 09:00 - 18:00)"
-        }
-
-        val saveButton = Button(this).apply {
-            text = "Save"
-
-            setOnClickListener {
-                saveToilet()
-            }
-        }
-
-        val cancelButton = Button(this).apply {
-            text = "Cancel"
-
-            setOnClickListener {
-                finish()
-            }
-        }
-
-        root.addView(nameInput)
-        root.addView(descriptionInput)
-        root.addView(latitudeInput)
-        root.addView(longitudeInput)
-        root.addView(openingHoursInput)
-        root.addView(saveButton)
-        root.addView(cancelButton)
-
-        setContentView(root)
     }
 
     private fun loadExistingToilet(id: Long) {
