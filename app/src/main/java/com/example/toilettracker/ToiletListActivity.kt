@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.appcompat.app.AlertDialog
+import timber.log.Timber
 
 class ToiletListActivity : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView
@@ -55,6 +56,7 @@ class ToiletListActivity : AppCompatActivity() {
     }
 
     private fun editToilet(toilet: ToiletModel) {
+        Timber.d("Editing toilet id = ${toilet.id}")
         val intent = Intent(this, AddEditActivity::class.java)
 
         intent.putExtra("id", toilet.id)
@@ -65,12 +67,15 @@ class ToiletListActivity : AppCompatActivity() {
     private fun deleteToilet(toilet: ToiletModel) {
         AppData.toilets.delete(toilet.id)
 
+        Timber.d("Deleted toilet id = ${toilet.id}")
+
         adapter.updateToilets(
             AppData.toilets.findAll()
         )
     }
 
     private fun showDeleteConfirmation(toilet: ToiletModel) {
+        Timber.d("Delete confirmation requested for toilet id = ${toilet.id}")
         AlertDialog.Builder(this)
             .setTitle("Delete Toilet")
             .setMessage("Are you sure you want to delete ${toilet.name}?")
