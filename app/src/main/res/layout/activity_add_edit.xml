@@ -55,14 +55,30 @@
             android:inputType="number|numberDecimal|numberSigned"
             android:minHeight="48dp" />
 
-        <EditText
-            android:id="@+id/openingHoursInput"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ems="10"
-            android:hint="@string/hint_opening_hours"
-            android:inputType="text"
-            android:minHeight="48dp" />
+            android:text="@string/opening_hours_label"
+            android:textSize="16sp"
+            android:layout_marginTop="16dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="8dp">
+            <NumberPicker
+                android:id="@+id/openingTimePicker"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+            <NumberPicker
+                android:id="@+id/closingTimePicker"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+        </LinearLayout>
 
         <Button
             android:id="@+id/saveButton"
