@@ -3,13 +3,14 @@ package com.example.toilettracker
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import timber.log.Timber
+import kotlin.time.TimedValue
+
 class ToiletAdapter (
     private var toilets: List<ToiletModel>,
-    private val onEdit: (ToiletModel) -> Unit,
-    private val onDelete: (ToiletModel) -> Unit):
+    private val listener: OnToiletListener):
  RecyclerView.Adapter<ToiletAdapter.ToiletViewHolder>(){
     class ToiletViewHolder(itemView: View):
             RecyclerView.ViewHolder(itemView) {
@@ -21,10 +22,6 @@ class ToiletAdapter (
             itemView.findViewById(R.id.coordinatesText)
         val openingHoursText: TextView =
             itemView.findViewById(R.id.openingHoursText)
-        val editButton: Button =
-            itemView.findViewById(R.id.editButton)
-        val deleteButton: Button =
-            itemView.findViewById(R.id.deleteButton)
     }
 
     override fun onCreateViewHolder(
@@ -50,12 +47,14 @@ class ToiletAdapter (
     holder.openingHoursText.text =
         "Opening Hours: ${toilet.openingHours}"
 
-    holder.editButton.setOnClickListener {
-        onEdit(toilet)
+    holder.itemView.setOnClickListener {
+        Timber.d("Toilet item clicked: id = ${toilet.id}")
+        listener.onToiletClick(toilet)
     }
 
-    holder.deleteButton.setOnClickListener {
-        onDelete(toilet)
+    holder.itemView.setOnLongClickListener {
+        Timber.d("Toilet item long pressed: id = ${toilet.id}")
+        listener.onToiletLongClick(toilet)
     }
 }
 

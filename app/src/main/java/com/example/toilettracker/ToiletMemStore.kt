@@ -1,5 +1,6 @@
 package com.example.toilettracker
 
+import timber.log.Timber
 import java.util.concurrent.atomic.AtomicLong
 
 class ToiletMemStore {
@@ -13,6 +14,7 @@ class ToiletMemStore {
     fun create(toilet: ToiletModel){
         toilet.id = lastId.incrementAndGet()
         toilets.add(toilet.copy())
+        Timber.d("Toilet stored: id = ${toilet.id}")
     }
 
     fun findOne(id: Long): ToiletModel? {
@@ -28,6 +30,7 @@ class ToiletMemStore {
             foundToilet.latitude = toilet.latitude
             foundToilet.longitude = toilet.longitude
             foundToilet.openingHours = toilet.openingHours
+            Timber.d("Toilet updated: id = ${toilet.id}")
             true
         } else {
             false
@@ -39,6 +42,7 @@ class ToiletMemStore {
 
         return if (foundToilet != null){
             toilets.remove(foundToilet)
+            Timber.d("Toilet deleted successfully: id = ${foundToilet.id}")
             true
         } else {
             false

@@ -5,6 +5,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import timber.log.Timber
 class AddEditActivity : AppCompatActivity() {
     private lateinit var nameInput: EditText
     private lateinit var descriptionInput: EditText
@@ -119,6 +120,7 @@ class AddEditActivity : AppCompatActivity() {
             )
 
             AppData.toilets.create(toilet)
+            Timber.d("Toilet created successfully")
 
             Toast.makeText(
                 this,
@@ -138,6 +140,7 @@ class AddEditActivity : AppCompatActivity() {
             )
 
             AppData.toilets.update(toilet)
+            Timber.d("Toilet updated successfully")
 
             Toast.makeText(
                 this,
