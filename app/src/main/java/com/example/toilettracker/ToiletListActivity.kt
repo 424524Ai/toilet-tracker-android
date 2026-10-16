@@ -6,12 +6,13 @@ import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.appcompat.app.AlertDialog
 
 class ToiletListActivity : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: ToiletAdapter
 
-    override fun onCreate(savedInstanceState: Bundle?){
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_toilet_list)
@@ -20,8 +21,15 @@ class ToiletListActivity : AppCompatActivity() {
 
         adapter = ToiletAdapter(
             toilets = AppData.toilets.findAll(),
-            onEdit = {toilet -> editToilet(toilet)},
-            onDelete = {toilet -> deleteToilet(toilet)
+            listener = object : OnToiletListener {
+                override fun onToiletClick(toilet: ToiletModel) {
+                    editToilet(toilet)
+                }
+
+                override fun onToiletLongClick(toilet: ToiletModel): Boolean {
+                    showDeleteConfirmation(toilet)
+                    return true
+                }
             }
         )
 
@@ -39,14 +47,14 @@ class ToiletListActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
 
-        if (::adapter.isInitialized){
+        if (::adapter.isInitialized) {
             adapter.updateToilets(
                 AppData.toilets.findAll()
             )
         }
     }
 
-    private fun editToilet(toilet: ToiletModel){
+    private fun editToilet(toilet: ToiletModel) {
         val intent = Intent(this, AddEditActivity::class.java)
 
         intent.putExtra("id", toilet.id)
@@ -54,11 +62,22 @@ class ToiletListActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-    private fun deleteToilet(toilet: ToiletModel){
+    private fun deleteToilet(toilet: ToiletModel) {
         AppData.toilets.delete(toilet.id)
 
         adapter.updateToilets(
             AppData.toilets.findAll()
         )
+    }
+
+    private fun showDeleteConfirmation(toilet: ToiletModel) {
+        AlertDialog.Builder(this)
+            .setTitle("Delete Toilet")
+            .setMessage("Are you sure you want to delete ${toilet.name}?")
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Delete") { _, _ ->
+                deleteToilet(toilet)
+            }
+            .show()
     }
 }
