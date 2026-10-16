@@ -5,6 +5,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import timber.log.Timber
+import kotlin.time.TimedValue
+
 class ToiletAdapter (
     private var toilets: List<ToiletModel>,
     private val listener: OnToiletListener):
@@ -45,10 +48,12 @@ class ToiletAdapter (
         "Opening Hours: ${toilet.openingHours}"
 
     holder.itemView.setOnClickListener {
+        Timber.d("Toilet item clicked: id = ${toilet.id}")
         listener.onToiletClick(toilet)
     }
 
     holder.itemView.setOnLongClickListener {
+        Timber.d("Toilet item long pressed: id = ${toilet.id}")
         listener.onToiletLongClick(toilet)
     }
 }
