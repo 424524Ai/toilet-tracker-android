@@ -11,7 +11,6 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var descriptionInput: EditText
     private lateinit var latitudeInput: EditText
     private lateinit var longitudeInput: EditText
-
     private lateinit var openingHoursInput: EditText
     private var editingId: Long? = null
 

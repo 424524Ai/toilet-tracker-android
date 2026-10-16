@@ -30,7 +30,7 @@ class ToiletMemStore {
             foundToilet.latitude = toilet.latitude
             foundToilet.longitude = toilet.longitude
             foundToilet.openingHours = toilet.openingHours
-            Timber.d("Toilet updated: id = ${toilet.id}")
+            Timber.d("Toilet updated: id = ${foundToilet.id}")
             true
         } else {
             false
