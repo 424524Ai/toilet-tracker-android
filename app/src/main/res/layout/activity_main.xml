@@ -3,12 +3,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:gravity="center"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:padding="24dp">
 
     <TextView
         android:id="@+id/mainTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
         android:text="@string/main_title"
         android:textAlignment="center"
         android:textSize="32sp"
@@ -17,14 +19,17 @@
     <Button
         android:id="@+id/viewToiletsButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="56dp"
         android:layout_marginTop="24dp"
-        android:text="@string/view_toilets" />
+        android:layout_marginBottom="16dp"
+        android:text="@string/view_toilets"
+        android:textSize="16sp" />
 
     <Button
         android:id="@+id/addToiletButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="56dp"
         android:layout_marginTop="16dp"
-        android:text="@string/add_toilet" />
+        android:text="@string/add_toilet"
+        android:textSize="16sp" />
 </LinearLayout>
