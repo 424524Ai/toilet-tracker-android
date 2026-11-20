@@ -12,6 +12,7 @@ class ToiletMemStore {
     }
 
     fun create(toilet: ToiletModel){
+        toilet.validate()
         toilet.id = lastId.incrementAndGet()
         toilets.add(toilet.copy())
         Timber.d("Toilet stored: id = ${toilet.id}")
@@ -22,6 +23,7 @@ class ToiletMemStore {
     }
 
     fun update(toilet: ToiletModel): Boolean {
+        toilet.validate()
         val foundToilet = findOne(toilet.id)
 
         return if (foundToilet != null){
@@ -30,6 +32,10 @@ class ToiletMemStore {
             foundToilet.latitude = toilet.latitude
             foundToilet.longitude = toilet.longitude
             foundToilet.openingHours = toilet.openingHours
+
+            // Update the associated image URI.
+            foundToilet.imageUri = toilet.imageUri
+
             Timber.d("Toilet updated: id = ${foundToilet.id}")
             true
         } else {

@@ -6,7 +6,8 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import timber.log.Timber
-import kotlin.time.TimedValue
+import android.net.Uri
+import android.widget.ImageView
 
 class ToiletAdapter (
     private var toilets: List<ToiletModel>,
@@ -22,6 +23,10 @@ class ToiletAdapter (
             itemView.findViewById(R.id.coordinatesText)
         val openingHoursText: TextView =
             itemView.findViewById(R.id.openingHoursText)
+
+        // Displays the photo associated with the toilet.
+        val toiletImage: ImageView =
+            itemView.findViewById(R.id.toiletImage)
     }
 
     override fun onCreateViewHolder(
@@ -36,26 +41,38 @@ class ToiletAdapter (
         holder: ToiletViewHolder,
         position: Int
     ) {
-    val toilet = toilets[position]
+        val toilet = toilets[position]
 
-    holder.nameText.text = toilet.name
-    holder.descriptionText.text = toilet.description
+        // Load the saved image URI for this toilet.
+        val imageUri = toilet.imageUri?.let { Uri.parse(it) }
 
-    holder.coordinatesText.text =
+        if (imageUri != null) {
+            holder.toiletImage.setImageURI(imageUri)
+        } else {
+            // Reset the image for toilets without a photo.
+            holder.toiletImage.setImageResource(
+                android.R.drawable.ic_menu_gallery
+            )
+        }
+
+        holder.nameText.text = toilet.name
+        holder.descriptionText.text = toilet.description
+
+        holder.coordinatesText.text =
         "Latitude: ${toilet.latitude}, Longitude: ${toilet.longitude}"
 
-    holder.openingHoursText.text =
+        holder.openingHoursText.text =
         "Opening Hours: ${toilet.openingHours}"
 
-    holder.itemView.setOnClickListener {
-        Timber.d("Toilet item clicked: id = ${toilet.id}")
-        listener.onToiletClick(toilet)
-    }
+        holder.itemView.setOnClickListener {
+            Timber.d("Toilet item clicked: id = ${toilet.id}")
+            listener.onToiletClick(toilet)
+        }
 
-    holder.itemView.setOnLongClickListener {
-        Timber.d("Toilet item long pressed: id = ${toilet.id}")
-        listener.onToiletLongClick(toilet)
-    }
+        holder.itemView.setOnLongClickListener {
+            Timber.d("Toilet item long pressed: id = ${toilet.id}")
+            listener.onToiletLongClick(toilet)
+        }
 }
 
     override fun getItemCount(): Int {

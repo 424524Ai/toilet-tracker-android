@@ -7,6 +7,10 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import timber.log.Timber
 import android.widget.NumberPicker
+import android.net.Uri
+import android.content.Intent
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
 
 class AddEditActivity : AppCompatActivity() {
     private lateinit var nameInput: EditText
@@ -16,6 +20,12 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var openingTimePicker: NumberPicker
     private lateinit var closingTimePicker: NumberPicker
     private var editingId: Long? = null
+
+    // Displays the selected toilet image.
+    private lateinit var imagePreview: ImageView
+
+    // Stores the URI of the selected image.
+    private var selectedImageUri: Uri? = null
     private val timeOptions = (0 until 48).map { index ->
         val hour = index / 2
         val minute = if (index % 2 == 0) "00" else "30"
@@ -34,6 +44,14 @@ class AddEditActivity : AppCompatActivity() {
         longitudeInput = findViewById(R.id.longitudeInput)
         openingTimePicker = findViewById(R.id.openingTimePicker)
         closingTimePicker = findViewById(R.id.closingTimePicker)
+
+        // Connect the image preview to the layout.
+        imagePreview = findViewById(R.id.imageViewAdd)
+
+        // Open the image picker when the button is clicked.
+        findViewById<Button>(R.id.imagePickButton).setOnClickListener {
+            imagePicker.launch(arrayOf("image/*"))
+        }
 
         setupTimePicker(openingTimePicker)
         setupTimePicker(closingTimePicker)
@@ -57,8 +75,30 @@ class AddEditActivity : AppCompatActivity() {
             loadExistingToilet(editingId!!)
         }
     }
-    private fun loadExistingToilet(id: Long) {
 
+    // Opens the system document picker and handles the selected image.
+    private val imagePicker =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            if (uri != null) {
+
+                // Keep permission to read the selected image later.
+                try {
+                    contentResolver.takePersistableUriPermission(
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    )
+                } catch (_: SecurityException) {
+                    // Some providers do not support persistent URI permissions.
+                }
+
+                selectedImageUri = uri
+
+                // Display the selected image in the form.
+                imagePreview.setImageURI(uri)
+            }
+        }
+
+    private fun loadExistingToilet(id: Long) {
         val toilet = AppData.toilets.findOne(id)
 
         if (toilet == null) {
@@ -74,6 +114,16 @@ class AddEditActivity : AppCompatActivity() {
         descriptionInput.setText(toilet.description)
         latitudeInput.setText(toilet.latitude.toString())
         longitudeInput.setText(toilet.longitude.toString())
+
+        // Restore the saved image URI when editing a toilet.
+        selectedImageUri = toilet.imageUri?.let { Uri.parse(it) }
+
+        if (selectedImageUri != null) {
+            imagePreview.setImageURI(selectedImageUri)
+        } else {
+            // Show the default icon when no image is saved.
+            imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
 
         val times = toilet.openingHours.split(" - ")
         if (times.size == 2){
@@ -121,40 +171,53 @@ class AddEditActivity : AppCompatActivity() {
             longitudeInput.error = "Longitude must be between -180 and 180"
             return
         }
-        if (editingId == null || editingId == -1L) {
-            val toilet = ToiletModel(
-                name = name,
-                description = description,
-                latitude = latitude,
-                longitude = longitude,
-                openingHours = openingHours
-            )
-            AppData.toilets.create(toilet)
-            Timber.d("Toilet created successfully")
-            Toast.makeText(
-                this,
-                "Toilet created",
-                Toast.LENGTH_SHORT
-            ).show()
-        } else {
-            val toilet = ToiletModel(
-                id = editingId!!,
-                name = name,
-                description = description,
-                latitude = latitude,
-                longitude = longitude,
-                openingHours = openingHours
-            )
-            AppData.toilets.update(toilet)
-            Timber.d("Toilet updated successfully")
+        try {
+            if (editingId == null || editingId == -1L) {
+                val toilet = ToiletModel(
+                    name = name,
+                    description = description,
+                    latitude = latitude,
+                    longitude = longitude,
+                    openingHours = openingHours,
+                    imageUri = selectedImageUri?.toString()
+                )
+                AppData.toilets.create(toilet)
+                Timber.d("Toilet created successfully")
+                Toast.makeText(
+                    this,
+                    "Toilet created",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                val toilet = ToiletModel(
+                    id = editingId!!,
+                    name = name,
+                    description = description,
+                    latitude = latitude,
+                    longitude = longitude,
+                    openingHours = openingHours,
+                    imageUri = selectedImageUri?.toString()
+                )
+                AppData.toilets.update(toilet)
+                Timber.d("Toilet updated successfully")
+
+                Toast.makeText(
+                    this,
+                    "Toilet updated",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            finish()
+        } catch (e: IllegalArgumentException) {
+            // Display validation errors without crashing the app.
+            Timber.w(e, "Toilet validation failed")
 
             Toast.makeText(
                 this,
-                "Toilet updated",
-                Toast.LENGTH_SHORT
+                e.message ?: "Please check the entered values.",
+                Toast.LENGTH_LONG
             ).show()
         }
-        finish()
     }
     private fun setupTimePicker(picker: NumberPicker) {
         picker.minValue = 0
