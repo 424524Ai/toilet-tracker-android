@@ -28,18 +28,25 @@ The project is developed incrementally using GitHub Issues, sprint branches, com
     
 - Display confirmation dialogs before deleting records.
     
+- Persist toilet records locally using JSON and Gson.
+    
+- Automatically save changes when toilet records are added, edited, or deleted.
+    
+- Restore saved toilet records and associated image URIs when the app restarts.
 
 ## Planned Features
 
-- Persistent storage for toilet records.
+- Display saved toilet locations on Google Maps.
+    
+- Retrieve the user's current location when adding a toilet.
+    
+- Capture photos directly using the device camera.
     
 - Toilet facilities and accessibility information.
     
 - Cleanliness ratings.
     
-- Map and location features.
-    
-- Further UI and navigation improvements.
+- Further UI and navigation improvements, including night mode refinements.
     
 
 ## Development Plan
@@ -114,6 +121,21 @@ The application is developed in a series of sprints.
     
 - Tested image selection, editing, saving, and validation.
     
+### Sprint 7 – JSON Persistence (Completed)
+
+- Added Gson for JSON serialization and deserialization.
+    
+- Implemented local JSON file storage using Android internal storage.
+    
+- Added automatic loading of saved toilet records when the app starts.
+    
+- Added automatic saving after creating, updating, or deleting toilet records.
+    
+- Restored the last used ID from saved records to prevent duplicate IDs.
+    
+- Preserved toilet details, opening hours, and image URIs across app restarts.
+    
+- Successfully tested create, update, delete, image, and ID persistence.
 
 ## Technology
 
@@ -135,9 +157,17 @@ The application is developed in a series of sprints.
     
 - GitHub
     
-
+- Gson
 ## Data Storage
 
-The application currently uses an in-memory data store (ToiletMemStore) to manage toilet records.
+The application uses `ToiletMemStore` to manage toilet records in memory, with JSON persistence implemented using Gson.
 
-Selected images are referenced using URI strings. Persistent storage has not yet been implemented, so toilet records are not retained when the application process is terminated.
+Toilet records are automatically saved to a local `toilets.json` file in Android's internal app storage whenever a record is created, updated, or deleted.
+
+When the application starts, previously saved records are loaded from the JSON file. The last used ID is also restored based on the highest existing record ID to prevent duplicate IDs.
+
+Toilet records include names, descriptions, geographic coordinates, opening hours, and image URI references.
+
+Selected images are referenced using URI strings rather than storing the actual image files in JSON. Persistable URI permissions allow the application to access selected images after restarting, provided the original images remain available.
+
+The JSON persistence functionality has been tested successfully across application restarts, including creating, updating, deleting, and restoring toilet records and associated images.

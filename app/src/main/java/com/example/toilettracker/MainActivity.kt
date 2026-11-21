@@ -17,6 +17,9 @@ class MainActivity : AppCompatActivity(){
 
         Timber.d("MainActivity created")
 
+        // Initializes JSON storage and loads saved toilet records
+        AppData.initialize(this)
+
         setContentView(R.layout.activity_main)
 
         val viewToiletsButton = findViewById<Button>(R.id.viewToiletsButton)
