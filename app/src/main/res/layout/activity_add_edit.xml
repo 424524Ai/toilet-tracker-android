@@ -64,6 +64,12 @@
             android:inputType="number|numberDecimal|numberSigned"
             android:minHeight="48dp" />
 
+        <Button
+            android:id="@+id/buttonLoc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select Location on Map" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
