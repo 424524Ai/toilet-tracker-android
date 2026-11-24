@@ -68,7 +68,7 @@
             android:id="@+id/buttonLoc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Select Location on Map" />
+            android:text="@string/select_location_on_map" />
 
         <TextView
             android:layout_width="match_parent"
@@ -107,7 +107,7 @@
             android:layout_marginTop="16dp"
             android:adjustViewBounds="true"
             android:scaleType="centerCrop"
-            android:contentDescription="Selected toilet photo"
+            android:contentDescription="@string/selected_toilet_photo"
             android:src="@android:drawable/ic_menu_gallery" />
 
         <Button
@@ -115,7 +115,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="8dp"
-            android:text="Select Image"
+            android:text="@string/select_image"
             android:textSize="16sp" />
 
         <Button

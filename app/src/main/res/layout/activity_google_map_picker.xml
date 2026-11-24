@@ -13,9 +13,15 @@
         android:name="com.google.android.gms.maps.SupportMapFragment" />
 
     <Button
+        android:id="@+id/myLocationButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/my_location" />
+
+    <Button
         android:id="@+id/confirmLocationButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Use This Location" />
+        android:text="@string/use_this_location" />
 
 </LinearLayout>

@@ -49,7 +49,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation("com.jakewharton.timber:timber:5.0.1")
     implementation("com.google.code.gson:gson:2.13.2")
-    implementation("org.osmdroid:osmdroid-android:6.1.20")
     // Google Maps SDK for Android.
     implementation("com.google.android.gms:play-services-maps:19.2.0")
     // Google Play services API for device location.
