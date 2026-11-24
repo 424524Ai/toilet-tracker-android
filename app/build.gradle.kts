@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.android.libraries.mapsplatform.secrets-gradle-plugin")
 }
 
 android {
@@ -31,6 +32,11 @@ android {
     }
 }
 
+secrets {
+    propertiesFileName = "secrets.properties"
+    defaultPropertiesFileName = "local.defaults.properties"
+}
+
 dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
@@ -43,4 +49,8 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation("com.jakewharton.timber:timber:5.0.1")
     implementation("com.google.code.gson:gson:2.13.2")
+    // Google Maps SDK for Android.
+    implementation("com.google.android.gms:play-services-maps:19.2.0")
+    // Google Play services API for device location.
+    implementation("com.google.android.gms:play-services-location:21.3.0")
 }

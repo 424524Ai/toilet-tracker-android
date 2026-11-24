@@ -32,3 +32,6 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Keep local API keys out of version control.
+secrets.properties

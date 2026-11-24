@@ -48,6 +48,20 @@ class AddEditActivity : AppCompatActivity() {
         // Connect the image preview to the layout.
         imagePreview = findViewById(R.id.imageViewAdd)
 
+        // Open the map picker when the location button is clicked.
+        findViewById<Button>(R.id.buttonLoc).setOnClickListener {
+            val intent = Intent(this, GoogleMapPickerActivity::class.java)
+            val latitude = latitudeInput.text.toString().trim().toDoubleOrNull()
+            val longitude = longitudeInput.text.toString().trim().toDoubleOrNull()
+            if (latitude != null && longitude != null &&
+                latitude in -90.0..90.0 && longitude in -180.0..180.0
+            ) {
+                intent.putExtra("latitude", latitude)
+                intent.putExtra("longitude", longitude)
+            }
+            mapPicker.launch(intent)
+        }
+
         // Open the image picker when the button is clicked.
         findViewById<Button>(R.id.imagePickButton).setOnClickListener {
             imagePicker.launch(arrayOf("image/*"))
@@ -95,6 +109,25 @@ class AddEditActivity : AppCompatActivity() {
 
                 // Display the selected image in the form.
                 imagePreview.setImageURI(uri)
+            }
+        }
+
+    // Opens the map picker and receives the selected coordinates.
+    private val mapPicker =
+        registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) { result ->
+            if (result.resultCode == RESULT_OK) {
+                val data = result.data ?: return@registerForActivityResult
+
+                // Update the coordinate fields with the selected location.
+                if (data.hasExtra("latitude") && data.hasExtra("longitude")) {
+                    val latitude = data.getDoubleExtra("latitude", 0.0)
+                    val longitude = data.getDoubleExtra("longitude", 0.0)
+
+                    latitudeInput.setText(latitude.toString())
+                    longitudeInput.setText(longitude.toString())
+                }
             }
         }
 

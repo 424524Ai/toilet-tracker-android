@@ -20,7 +20,7 @@
             android:layout_marginBottom="12dp"
             android:adjustViewBounds="true"
             android:scaleType="centerCrop"
-            android:contentDescription="Toilet photo"
+            android:contentDescription="@string/toilet_photo"
             android:src="@android:drawable/ic_menu_gallery" />
         <TextView
             android:id="@+id/nameText"

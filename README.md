@@ -34,18 +34,27 @@ The project is developed incrementally using GitHub Issues, sprint branches, com
     
 - Restore saved toilet records and associated image URIs when the app restarts.
 
+### Google Maps Integration
+
+- Integrated Google Maps using the Google Maps SDK for Android.
+- Added an interactive map for selecting toilet locations.
+- Users can tap the map to select a location or move the selected marker.
+- Selected coordinates are returned to the Add/Edit screen using the Activity Result API.
+- The map opens at the saved coordinates when editing an existing toilet.
+- All saved toilets are displayed as blue markers on the map.
+- Tapping a saved toilet marker displays its name and description.
+- Added a My Location button to move the map camera to the device's current location.
+- Implemented location permission requests for precise and approximate location.
+- Used FusedLocationProviderClient to retrieve the device's current location.
+- Added location service checks and error messages when location information is unavailable.
+- Supported map zooming and panning.
+- Retained coordinate validation to prevent saving invalid locations.
+
 ## Planned Features
 
-- Display saved toilet locations on Google Maps.
-    
-- Retrieve the user's current location when adding a toilet.
-    
 - Capture photos directly using the device camera.
-    
 - Toilet facilities and accessibility information.
-    
 - Cleanliness ratings.
-    
 - Further UI and navigation improvements, including night mode refinements.
     
 
@@ -137,6 +146,25 @@ The application is developed in a series of sprints.
     
 - Successfully tested create, update, delete, image, and ID persistence.
 
+### Sprint 8 - Google Maps Integration and Current Location (Completed)
+
+- Integrated Google Maps using the Google Maps SDK for Android.
+- Created GoogleMapPickerActivity with an interactive map.
+- Connected the Select Location on Map button in the Add/Edit screen to Google Maps.
+- Implemented map-based coordinate selection using map taps.
+- Used the Activity Result API to return selected coordinates to the Add/Edit screen.
+- Added automatic map positioning and a selected marker when editing existing toilets.
+- Displayed all saved toilets as markers with names and descriptions.
+- Implemented marker information windows for viewing toilet details.
+- Added a My Location button to move the map camera to the device's current location without automatically selecting it.
+- Implemented runtime location permission handling for fine and coarse location access.
+- Used FusedLocationProviderClient and getCurrentLocation() to request the device's current location.
+- Added checks for disabled location services and helpful Toast messages for location errors.
+- Implemented cancellation of pending location requests when the Activity is destroyed.
+- Removed the previous OpenStreetMap implementation and its unused dependencies.
+- Retained coordinate validation and existing JSON persistence.
+- Successfully tested map loading, coordinate selection, saved toilet markers, location permissions, current location, editing, and existing CRUD functionality.
+
 ## Technology
 
 - Kotlin
@@ -158,6 +186,14 @@ The application is developed in a series of sprints.
 - GitHub
     
 - Gson
+
+- Google Maps SDK for Android
+
+- Google Play services Location
+
+- FusedLocationProviderClient
+
+- Gradle Secrets Plugin
 ## Data Storage
 
 The application uses `ToiletMemStore` to manage toilet records in memory, with JSON persistence implemented using Gson.
