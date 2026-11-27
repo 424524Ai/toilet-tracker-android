@@ -1,4 +1,4 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <style name="Theme.ToiletTracker"
         parent="Theme.MaterialComponents.DayNight.DarkActionBar">
 
@@ -18,5 +18,19 @@
         <!-- Window background -->
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowBackground">@color/background_light</item>
+    </style>
+
+    <!-- Splash screen theme used during application startup. -->
+    <style name="Theme.ToiletTracker.Starting" parent="Theme.SplashScreen">
+
+        <!-- Splash screen background colour. -->
+        <item name="windowSplashScreenBackground">@color/blue_primary</item>
+
+        <!-- Application logo displayed during startup. -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+
+        <!-- Restore the main application theme after startup. -->
+        <item name="postSplashScreenTheme">@style/Theme.ToiletTracker</item>
+
     </style>
 </resources>

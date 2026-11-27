@@ -5,10 +5,13 @@ import android.os.Bundle
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import timber.log.Timber
-
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 class MainActivity : AppCompatActivity(){
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Install the splash screen before initializing the activity.
+        installSplashScreen()
+        
         super.onCreate(savedInstanceState)
 
         if (Timber.treeCount == 0){

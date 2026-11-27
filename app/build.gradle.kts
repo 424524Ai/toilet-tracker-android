@@ -53,4 +53,6 @@ dependencies {
     implementation("com.google.android.gms:play-services-maps:19.2.0")
     // Google Play services API for device location.
     implementation("com.google.android.gms:play-services-location:21.3.0")
+    // AndroidX splash screen support.
+    implementation("androidx.core:core-splashscreen:1.0.1")
 }
