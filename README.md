@@ -9,30 +9,20 @@ The project is developed incrementally using GitHub Issues, sprint branches, com
 ## Features
 
 - Add, view, edit, and delete toilet records.
-    
 - Store toilet names, descriptions, coordinates, and opening hours.
-    
 - Display toilet records in a RecyclerView using card-style layouts.
-    
 - Search toilets by name using a SearchView with real-time filtering.
-    
 - Select opening and closing times using NumberPickers with 30-minute intervals.
-    
 - Select photos from the device using an image picker.
-    
 - Preview selected photos before saving.
-    
 - Display saved photos in the toilet list and restore them when editing.
-    
 - Validate required fields and geographic coordinates.
-    
 - Display confirmation dialogs before deleting records.
-    
 - Persist toilet records locally using JSON and Gson.
-    
 - Automatically save changes when toilet records are added, edited, or deleted.
-    
 - Restore saved toilet records and associated image URIs when the app restarts.
+- Custom application icon with Toilet Tracker branding.
+- Custom splash screen using the AndroidX SplashScreen API.
 
 ### Google Maps Integration
 
@@ -52,99 +42,68 @@ The project is developed incrementally using GitHub Issues, sprint branches, com
 
 ## Planned Features
 
-- Capture photos directly using the device camera.
-- Toilet facilities and accessibility information.
-- Cleanliness ratings.
-- Further UI and navigation improvements, including night mode refinements.
-    
+- Night mode support and UI refinements.
+- MVP (Model-View-Presenter) design pattern.
+- Cloud-based data persistence.
 
-## Development Plan
+## Development Progress
 
-The application is developed in a series of sprints.
+The application is developed incrementally through a series of sprints.
 
 ### Sprint 1 - Data Foundation (Completed)
 
 - Created the ToiletModel data class.
-    
 - Implemented in-memory storage and basic CRUD operations.
-    
 - Added opening hours to toilet records.
-    
 - Created a console application to test CRUD functionality.
-    
 - Tested the basic data operations.
-    
+
 
 ### Sprint 2 - Toilet Management (Completed)
 
 - Created the main application screens.
-    
 - Implemented Add/Edit functionality for toilet records.
-    
 - Added RecyclerView to display saved toilets.
-    
 - Connected the UI to the in-memory data store.
-    
 
-### Sprint 3–4 - CRUD Improvements (Completed)
+
+### Sprints 3 & 4 - CRUD Improvements (Completed)
 
 - Added click functionality to edit existing toilets.
-    
 - Implemented long-press deletion with a confirmation dialog.
-    
 - Added Timber logging for CRUD operations.
-    
 - Tested the updated interactions.
-    
+
 
 ### Sprint 5 - Search, Time Picker and UI Improvements (Completed)
 
 - Added SearchView for real-time filtering by toilet name.
-    
 - Implemented NumberPickers for opening and closing times.
-    
 - Supported 30-minute time intervals.
-    
 - Saved and restored opening hours when editing.
-    
 - Improved the user interface with MaterialCardView layouts.
-    
 - Tested search, time selection, and CRUD functionality.
-    
 
 ### Sprint 6 - Image Picker and Photo Display (Completed)
 
 - Added an ImageView and image selection button to the Add/Edit screen.
-    
 - Implemented image selection using ActivityResultContracts.OpenDocument.
-    
 - Added image previews and URI handling.
-    
 - Updated ToiletModel and ToiletMemStore to support image URIs.
-    
 - Restored existing photos when editing toilet records.
-    
 - Displayed saved photos in the RecyclerView.
-    
 - Added model-level validation for names and coordinates.
-    
 - Tested image selection, editing, saving, and validation.
-    
-### Sprint 7 – JSON Persistence (Completed)
+
+### Sprint 7 - JSON Persistence (Completed)
 
 - Added Gson for JSON serialization and deserialization.
-    
 - Implemented local JSON file storage using Android internal storage.
-    
 - Added automatic loading of saved toilet records when the app starts.
-    
 - Added automatic saving after creating, updating, or deleting toilet records.
-    
 - Restored the last used ID from saved records to prevent duplicate IDs.
-    
 - Preserved toilet details, opening hours, and image URIs across app restarts.
-    
-- Successfully tested create, update, delete, image, and ID persistence.
+- Successfully tested data persistence across create, update, and delete operations, including image URIs and record IDs.
 
 ### Sprint 8 - Google Maps Integration and Current Location (Completed)
 
@@ -165,35 +124,24 @@ The application is developed in a series of sprints.
 - Retained coordinate validation and existing JSON persistence.
 - Successfully tested map loading, coordinate selection, saved toilet markers, location permissions, current location, editing, and existing CRUD functionality.
 
+### Sprint 9 - Splash Screen Integration (Completed)
+
+- Created a custom application icon with Toilet Tracker branding.
+- Used generative AI to create the original SVG icon assets.
+- Generated adaptive and legacy launcher icons using Android Studio's Image Asset Studio.
+- Added the AndroidX SplashScreen dependency.
+- Created a dedicated splash screen theme with a custom background colour and logo.
+- Configured AndroidManifest.xml to use the splash screen theme during application startup.
+- Integrated installSplashScreen() into MainActivity.
+- Implemented automatic transition to the main application theme.
+- Successfully tested the application icon, splash screen, theme transition, and existing functionality on a physical Android device.
 ## Technology
 
 - Kotlin
-    
 - Android Studio
-    
-- Android SDK
-    
-- RecyclerView
-    
-- Material Components
-    
-- Activity Result API
-    
-- Timber
-    
-- Git
-    
-- GitHub
-    
 - Gson
-
 - Google Maps SDK for Android
-
 - Google Play services Location
-
-- FusedLocationProviderClient
-
-- Gradle Secrets Plugin
 ## Data Storage
 
 The application uses `ToiletMemStore` to manage toilet records in memory, with JSON persistence implemented using Gson.
@@ -207,3 +155,14 @@ Toilet records include names, descriptions, geographic coordinates, opening hour
 Selected images are referenced using URI strings rather than storing the actual image files in JSON. Persistable URI permissions allow the application to access selected images after restarting, provided the original images remain available.
 
 The JSON persistence functionality has been tested successfully across application restarts, including creating, updating, deleting, and restoring toilet records and associated images.
+
+
+## AI Usage
+
+### Application Icon
+
+- Claude was used to create the original SVG assets for the Toilet Tracker application icon.
+- The generated SVG assets were reviewed and selected manually.
+- Android Studio's Image Asset Studio was used to configure and generate adaptive and legacy launcher icons.
+- The original AI-generated SVG files are stored in `assets/branding/`.
+- The application icon and splash screen were tested on a physical Android device.
