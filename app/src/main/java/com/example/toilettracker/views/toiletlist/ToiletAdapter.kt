@@ -9,7 +9,7 @@ import timber.log.Timber
 import android.net.Uri
 import android.widget.ImageView
 import com.example.toilettracker.R
-import com.example.toilettracker.ToiletModel
+import com.example.toilettracker.models.ToiletModel
 
 class ToiletAdapter (
     private var toilets: List<ToiletModel>,

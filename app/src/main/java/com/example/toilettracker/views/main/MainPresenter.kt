@@ -1,7 +1,7 @@
 // Handles application initialization and navigation decisions.
 package com.example.toilettracker.views.main
 
-import com.example.toilettracker.AppData
+import com.example.toilettracker.main.AppData
 
 class MainPresenter(private val view: MainView) {
 

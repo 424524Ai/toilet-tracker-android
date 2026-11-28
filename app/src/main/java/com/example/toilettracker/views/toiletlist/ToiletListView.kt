@@ -10,7 +10,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView
 import com.example.toilettracker.views.addedit.AddEditView
 import com.example.toilettracker.R
-import com.example.toilettracker.ToiletModel
+import com.example.toilettracker.models.ToiletModel
 
 class ToiletListView : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView

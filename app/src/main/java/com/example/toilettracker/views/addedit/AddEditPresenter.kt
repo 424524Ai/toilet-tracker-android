@@ -2,8 +2,8 @@
 package com.example.toilettracker.views.addedit
 
 import android.net.Uri
-import com.example.toilettracker.AppData
-import com.example.toilettracker.ToiletModel
+import com.example.toilettracker.main.AppData
+import com.example.toilettracker.models.ToiletModel
 import timber.log.Timber
 
 class AddEditPresenter(private val view: AddEditView) {

@@ -1,10 +1,11 @@
-package com.example.toilettracker
+package com.example.toilettracker.models
 
-import timber.log.Timber
-import java.util.concurrent.atomic.AtomicLong
-import java.io.File
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
+import timber.log.Timber
+import java.io.File
+import java.util.concurrent.atomic.AtomicLong
+
 class ToiletMemStore (private val file: File){
     private val toilets = ArrayList<ToiletModel>()
     private val lastId = AtomicLong(0L) // Keeps track of the last ID used.

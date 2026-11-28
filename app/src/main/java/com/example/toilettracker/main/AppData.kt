@@ -1,5 +1,7 @@
-package com.example.toilettracker
+package com.example.toilettracker.main
+
 import android.content.Context
+import com.example.toilettracker.models.ToiletMemStore
 import java.io.File
 
 object AppData {

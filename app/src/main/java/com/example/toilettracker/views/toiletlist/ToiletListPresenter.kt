@@ -1,8 +1,8 @@
 // Handles toilet list operations, filtering and user actions.
 package com.example.toilettracker.views.toiletlist
 
-import com.example.toilettracker.AppData
-import com.example.toilettracker.ToiletModel
+import com.example.toilettracker.main.AppData
+import com.example.toilettracker.models.ToiletModel
 import timber.log.Timber
 
 class ToiletListPresenter(private val view: ToiletListView) {

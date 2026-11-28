@@ -11,9 +11,9 @@ import android.net.Uri
 import android.content.Intent
 import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
-import com.example.toilettracker.GoogleMapPickerActivity
+import com.example.toilettracker.views.map.GoogleMapPickerActivity
 import com.example.toilettracker.R
-import com.example.toilettracker.ToiletModel
+import com.example.toilettracker.models.ToiletModel
 
 class AddEditView : AppCompatActivity() {
     private lateinit var presenter: AddEditPresenter
