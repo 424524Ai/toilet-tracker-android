@@ -23,7 +23,7 @@
             android:name=".AddEditActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".views.main.MainView"
             android:exported="true"
             android:theme="@style/Theme.ToiletTracker.Starting">
             <intent-filter>
