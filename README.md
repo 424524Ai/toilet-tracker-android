@@ -23,6 +23,8 @@ The project is developed incrementally using GitHub Issues, sprint branches, com
 - Restore saved toilet records and associated image URIs when the app restarts.
 - Custom application icon with Toilet Tracker branding.
 - Custom splash screen using the AndroidX SplashScreen API.
+- Support light and dark themes based on the device's system settings.
+- Implement the MVP (Model-View-Presenter) design pattern across three main application screens.
 
 ### Google Maps Integration
 
@@ -40,10 +42,40 @@ The project is developed incrementally using GitHub Issues, sprint branches, com
 - Supported map zooming and panning.
 - Retained coordinate validation to prevent saving invalid locations.
 
+## Application Architecture
+
+The application follows the Model-View-Presenter (MVP) design pattern across three main application screens to improve separation of concerns, code organisation, and maintainability.
+
+- **Model:** Manages toilet data, validation, CRUD operations, and JSON persistence.
+    
+- **View:** Displays the user interface, handles Android UI components, and delegates user actions to the Presenter.
+    
+- **Presenter:** Handles application logic, processes user actions, interacts with the data store, and updates the View.
+    
+
+The MVP design pattern has been implemented in the following screens:
+
+|Screen|View|Presenter|
+|---|---|---|
+|Main Screen|MainView|MainPresenter|
+|Toilet List|ToiletListView|ToiletListPresenter|
+|Add/Edit Toilet|AddEditView|AddEditPresenter|
+
+The project is organised into separate packages:
+
+- `main` - Application data initialisation and shared data access.
+    
+- `models` - Data models, CRUD operations, and JSON persistence.
+    
+- `views.main` - Main screen View and Presenter.
+    
+- `views.toiletlist` - Toilet list View, Presenter, adapter, and listener.
+    
+- `views.addedit` - Add/Edit screen View and Presenter.
+    
+- `views.map` - Google Maps location selection activity.
 ## Planned Features
 
-- Night mode support and UI refinements.
-- MVP (Model-View-Presenter) design pattern.
 - Cloud-based data persistence.
 
 ## Development Progress
@@ -135,6 +167,20 @@ The application is developed incrementally through a series of sprints.
 - Integrated installSplashScreen() into MainActivity.
 - Implemented automatic transition to the main application theme.
 - Successfully tested the application icon, splash screen, theme transition, and existing functionality on a physical Android device.
+
+### Sprint 10 - MVP Design Pattern (Completed)
+
+- Refactored MainActivity into MainView and MainPresenter.
+- Refactored ToiletListActivity into ToiletListView and ToiletListPresenter.
+- Refactored AddEditActivity into AddEditView and AddEditPresenter.
+- Separated user interface responsibilities, application logic, and data management.
+- Moved toilet filtering, CRUD operations, form validation, and editing state management into the relevant Presenters.
+- Reorganised the application into dedicated main, models, and views packages.
+- Updated package references, imports, and AndroidManifest.xml.
+- Preserved existing CRUD functionality, search, image selection, opening hours, Google Maps integration, and JSON persistence.
+- Verified existing light and dark theme support based on system settings.
+- Successfully completed regression testing on a physical Android device after the MVP refactoring and package restructuring.
+
 ## Technology
 
 - Kotlin
