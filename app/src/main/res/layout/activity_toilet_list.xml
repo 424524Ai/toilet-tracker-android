@@ -10,7 +10,7 @@
     android:paddingTop="64dp"
     android:paddingEnd="16dp"
     android:paddingBottom="16dp"
-    tools:context=".ToiletListActivity">
+    tools:context=".views.toiletlist.ToiletListView">
 
     <TextView
         android:id="@+id/toiletsTitle"

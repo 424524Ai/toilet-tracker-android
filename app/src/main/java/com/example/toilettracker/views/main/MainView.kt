@@ -7,7 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.toilettracker.AddEditActivity
 import com.example.toilettracker.R
-import com.example.toilettracker.ToiletListActivity
+import com.example.toilettracker.views.toiletlist.ToiletListView
 import timber.log.Timber
 
 class MainView : AppCompatActivity(){
@@ -46,7 +46,7 @@ class MainView : AppCompatActivity(){
 
     // Open the toilet list screen.
     fun navigateToToiletList() {
-        startActivity(Intent(this, ToiletListActivity::class.java))
+        startActivity(Intent(this, ToiletListView::class.java))
     }
 
     // Open the add toilet screen.
