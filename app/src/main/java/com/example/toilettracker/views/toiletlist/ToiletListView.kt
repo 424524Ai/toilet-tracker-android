@@ -7,10 +7,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.appcompat.app.AlertDialog
-import timber.log.Timber
 import androidx.appcompat.widget.SearchView
-import com.example.toilettracker.AddEditActivity
-import com.example.toilettracker.AppData
+import com.example.toilettracker.views.addedit.AddEditView
 import com.example.toilettracker.R
 import com.example.toilettracker.ToiletModel
 
@@ -71,7 +69,7 @@ class ToiletListView : AppCompatActivity() {
 
     // Open the selected toilet for editing.
     fun navigateToEditToilet(id: Long) {
-        val intent = Intent(this, AddEditActivity::class.java)
+        val intent = Intent(this, AddEditView::class.java)
         intent.putExtra("id", id)
         startActivity(intent)
     }

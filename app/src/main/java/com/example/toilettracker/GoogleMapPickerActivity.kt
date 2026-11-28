@@ -59,7 +59,7 @@ class GoogleMapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
             checkLocationPermission()
         }
 
-        // Return the selected coordinates to AddEditActivity.
+        // Return the selected coordinates to AddEditView.
         findViewById<Button>(R.id.confirmLocationButton).setOnClickListener {
 
             // Do nothing if the user has not selected a location.

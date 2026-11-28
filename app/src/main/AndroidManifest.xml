@@ -20,7 +20,7 @@
             android:name="com.google.android.geo.API_KEY"
             android:value="${MAPS_API_KEY}" />
         <activity
-            android:name=".AddEditActivity"
+            android:name=".views.addedit.AddEditView"
             android:exported="false" />
         <activity
             android:name=".views.main.MainView"
