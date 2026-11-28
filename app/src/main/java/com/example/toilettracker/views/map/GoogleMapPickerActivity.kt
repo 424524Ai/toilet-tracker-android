@@ -1,30 +1,29 @@
-// Displays saved toilets on Google Maps and lets users select or locate coordinates.
-package com.example.toilettracker
+package com.example.toilettracker.views.map
 
 import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.location.LocationManager
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
+import android.widget.Button
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.example.toilettracker.R
+import com.example.toilettracker.main.AppData
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
-import com.google.android.gms.location.Priority
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.tasks.CancellationTokenSource
-import android.app.Activity
-import android.content.Intent
-import android.content.pm.PackageManager
-import android.content.Context
-import android.location.LocationManager
-import android.widget.Button
-import android.widget.Toast
 
 class GoogleMapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
     // Reference to the Google Map after initialization.
@@ -59,7 +58,7 @@ class GoogleMapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
             checkLocationPermission()
         }
 
-        // Return the selected coordinates to AddEditActivity.
+        // Return the selected coordinates to AddEditView.
         findViewById<Button>(R.id.confirmLocationButton).setOnClickListener {
 
             // Do nothing if the user has not selected a location.
@@ -70,7 +69,7 @@ class GoogleMapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
                 putExtra("longitude", location.longitude)
             }
 
-            setResult(Activity.RESULT_OK, resultIntent)
+            setResult(RESULT_OK, resultIntent)
             finish()
         }
     }
@@ -277,7 +276,7 @@ class GoogleMapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
     // Checks whether GPS or network-based location services are enabled.
     private fun isLocationEnabled(): Boolean {
         val locationManager = getSystemService(
-            Context.LOCATION_SERVICE
+            LOCATION_SERVICE
         ) as LocationManager
 
         return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) ||

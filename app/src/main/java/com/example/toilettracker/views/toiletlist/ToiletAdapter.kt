@@ -1,4 +1,4 @@
-package com.example.toilettracker
+package com.example.toilettracker.views.toiletlist
 
 import android.view.LayoutInflater
 import android.view.View
@@ -8,6 +8,8 @@ import androidx.recyclerview.widget.RecyclerView
 import timber.log.Timber
 import android.net.Uri
 import android.widget.ImageView
+import com.example.toilettracker.R
+import com.example.toilettracker.models.ToiletModel
 
 class ToiletAdapter (
     private var toilets: List<ToiletModel>,

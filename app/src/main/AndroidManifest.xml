@@ -20,10 +20,10 @@
             android:name="com.google.android.geo.API_KEY"
             android:value="${MAPS_API_KEY}" />
         <activity
-            android:name=".AddEditActivity"
+            android:name=".views.addedit.AddEditView"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".views.main.MainView"
             android:exported="true"
             android:theme="@style/Theme.ToiletTracker.Starting">
             <intent-filter>
@@ -32,11 +32,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ToiletListActivity"
+            android:name=".views.toiletlist.ToiletListView"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".GoogleMapPickerActivity"
+            android:name=".views.map.GoogleMapPickerActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

@@ -1,4 +1,4 @@
-package com.example.toilettracker
+package com.example.toilettracker.models
 
 data class ToiletModel (
     var id: Long = 0L,

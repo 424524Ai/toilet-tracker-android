@@ -1,17 +1,22 @@
-package com.example.toilettracker
+package com.example.toilettracker.views.main
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
-import timber.log.Timber
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-class MainActivity : AppCompatActivity(){
+import com.example.toilettracker.views.addedit.AddEditView
+import com.example.toilettracker.R
+import com.example.toilettracker.views.toiletlist.ToiletListView
+import timber.log.Timber
+
+class MainView : AppCompatActivity(){
+    private lateinit var presenter: MainPresenter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Install the splash screen before initializing the activity.
         installSplashScreen()
-        
+
         super.onCreate(savedInstanceState)
 
         if (Timber.treeCount == 0){
@@ -20,8 +25,9 @@ class MainActivity : AppCompatActivity(){
 
         Timber.d("MainActivity created")
 
-        // Initializes JSON storage and loads saved toilet records
-        AppData.initialize(this)
+        // Initialize the presenter and application data.
+        presenter = MainPresenter(this)
+        presenter.doInitialize()
 
         setContentView(R.layout.activity_main)
 
@@ -30,11 +36,21 @@ class MainActivity : AppCompatActivity(){
         val addToiletButton = findViewById<Button>(R.id.addToiletButton)
 
         viewToiletsButton.setOnClickListener {
-            startActivity(Intent(this, ToiletListActivity::class.java))
+            presenter.doViewToilets()
         }
 
         addToiletButton.setOnClickListener {
-            startActivity(Intent(this, AddEditActivity::class.java))
+            presenter.doAddToilet()
         }
+    }
+
+    // Open the toilet list screen.
+    fun navigateToToiletList() {
+        startActivity(Intent(this, ToiletListView::class.java))
+    }
+
+    // Open the add toilet screen.
+    fun navigateToAddToilet() {
+        startActivity(Intent(this, AddEditView::class.java))
     }
 }
