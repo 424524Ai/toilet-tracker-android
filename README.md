@@ -6,7 +6,7 @@ The aim of the app is to help users find and record public toilets. Users can ad
 
 The project is developed incrementally using GitHub Issues, sprint branches, commits, and pull requests.
 
-## Features
+### Features
 
 - Add, view, edit, and delete toilet records.
 - Store toilet names, descriptions, coordinates, and opening hours.
@@ -47,13 +47,8 @@ The project is developed incrementally using GitHub Issues, sprint branches, com
 The application follows the Model-View-Presenter (MVP) design pattern across three main application screens to improve separation of concerns, code organisation, and maintainability.
 
 - **Model:** Manages toilet data, validation, CRUD operations, and JSON persistence.
-    
-- **View:** Displays the user interface, handles Android UI components, and delegates user actions to the Presenter.
-    
-- **Presenter:** Handles application logic, processes user actions, interacts with the data store, and updates the View.
-    
-
-The MVP design pattern has been implemented in the following screens:
+- **View:** Manages UI components, user interactions, navigation, and data presentation.
+- **Presenter:** Handles application logic, processes user actions, communicates with the data store, and instructs the View to update the UI.
 
 |Screen|View|Presenter|
 |---|---|---|
@@ -61,22 +56,14 @@ The MVP design pattern has been implemented in the following screens:
 |Toilet List|ToiletListView|ToiletListPresenter|
 |Add/Edit Toilet|AddEditView|AddEditPresenter|
 
-The project is organised into separate packages:
+The application packages are organised according to their responsibilities:
 
-- `main` - Application data initialisation and shared data access.
-    
-- `models` - Data models, CRUD operations, and JSON persistence.
-    
-- `views.main` - Main screen View and Presenter.
-    
-- `views.toiletlist` - Toilet list View, Presenter, adapter, and listener.
-    
-- `views.addedit` - Add/Edit screen View and Presenter.
-    
-- `views.map` - Google Maps location selection activity.
-## Planned Features
-
-- Cloud-based data persistence.
+- `main` – Application data management.
+- `models` – Data models and persistence.
+- `views.main` – Main screen.
+- `views.toiletlist` – Toilet list and RecyclerView components.
+- `views.addedit` – Toilet creation and editing.
+- `views.map` – Google Maps and location selection.
 
 ## Development Progress
 
@@ -173,13 +160,12 @@ The application is developed incrementally through a series of sprints.
 - Refactored MainActivity into MainView and MainPresenter.
 - Refactored ToiletListActivity into ToiletListView and ToiletListPresenter.
 - Refactored AddEditActivity into AddEditView and AddEditPresenter.
-- Separated user interface responsibilities, application logic, and data management.
-- Moved toilet filtering, CRUD operations, form validation, and editing state management into the relevant Presenters.
-- Reorganised the application into dedicated main, models, and views packages.
-- Updated package references, imports, and AndroidManifest.xml.
-- Preserved existing CRUD functionality, search, image selection, opening hours, Google Maps integration, and JSON persistence.
-- Verified existing light and dark theme support based on system settings.
-- Successfully completed regression testing on a physical Android device after the MVP refactoring and package restructuring.
+- Separated UI responsibilities from application logic and data operations.
+- Moved search filtering, input validation, and CRUD logic into the corresponding Presenters.
+- Restructured application packages according to their responsibilities.
+- Updated Activity references, imports, and AndroidManifest configuration.
+- Verified light and dark theme support based on the device's system settings.
+- Successfully completed regression testing while preserving existing application functionality.
 
 ## Technology
 
@@ -204,6 +190,12 @@ The JSON persistence functionality has been tested successfully across applicati
 
 
 ## AI Usage
+
+### Google Maps Integration
+
+- ChatGPT was used to assist with Google Maps integration, map-based location selection, and current location functionality.
+- AI assistance was requested incrementally to implement individual features, understand Android location APIs, and troubleshoot integration issues.
+- The suggested code was reviewed, refined, and tested on a physical Android device to ensure correct functionality.
 
 ### Application Icon
 
